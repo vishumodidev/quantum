@@ -6,14 +6,9 @@ import { MagneticButton } from './ui';
 const links = [
   { label: 'Home', href: '#home' },
   { label: 'Solutions', href: '#solutions' },
-  { label: 'Services', href: '#services' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Resources', href: '#resources' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Our Approach', href: '#approach' },
+  { label: 'Client Portal', href: '#intake-client' },
+  { label: 'Investor Relations', href: '#intake-investor' },
 ];
 
 export default function Navbar() {
@@ -43,6 +38,12 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const scrollToSection = (id: string) => {
+    const sectionId = id.replace('#', '');
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    setOpen(false);
+  };
+
   return (
     <motion.header
       initial={{ y: -80, opacity: 0 }}
@@ -57,7 +58,7 @@ export default function Navbar() {
             : 'glass shadow-[0_4px_20px_rgba(0,0,0,0.2)]'
         }`}
       >
-        <a href="#home" className="flex items-center gap-2.5 shrink-0">
+        <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('#home'); }} className="flex items-center gap-2.5 shrink-0">
           <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-500 shadow-[0_0_20px_rgba(139,92,246,0.5)]">
             <Sparkles className="h-5 w-5 text-white" />
           </div>
@@ -71,6 +72,10 @@ export default function Navbar() {
             <a
               key={l.href}
               href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(l.href);
+              }}
               className={`relative px-3 py-2 text-sm transition-colors ${
                 active === l.href ? 'text-white' : 'text-slate-400 hover:text-white'
               }`}
@@ -87,14 +92,13 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 lg:flex shrink-0">
-          <a
-            href="#"
-            className="text-sm text-slate-400 transition-colors hover:text-white"
+        <div className="hidden items-center lg:flex shrink-0">
+          <MagneticButton
+            className="text-sm px-5 py-2.5"
+            onClick={() => scrollToSection('#intake-client')}
           >
-            Sign In
-          </a>
-          <MagneticButton className="text-sm">Get Started</MagneticButton>
+            Launch Portal
+          </MagneticButton>
         </div>
 
         <button
@@ -113,33 +117,32 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -10 }}
             className="absolute top-20 left-4 right-4 glass-strong rounded-2xl p-5 lg:hidden"
           >
-            <div className="grid grid-cols-2 gap-3">
+            <div className="flex flex-col gap-3">
               {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setOpen(false)}
-                  className={`rounded-lg px-3 py-2 text-sm transition-colors ${
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(l.href);
+                  }}
+                  className={`rounded-lg px-4 py-2.5 text-sm transition-colors ${
                     active === l.href
                       ? 'bg-white/10 text-white'
-                      : 'text-slate-300 hover:text-white'
+                      : 'text-slate-350 hover:text-white'
                   }`}
                 >
                   {l.label}
                 </a>
               ))}
-            </div>
-            <div className="mt-4 flex gap-3">
-              <a
-                href="#"
-                onClick={() => setOpen(false)}
-                className="flex-1 rounded-full glass px-5 py-3 text-center text-sm text-slate-300"
-              >
-                Sign In
-              </a>
-              <MagneticButton className="flex-1 justify-center text-sm">
-                Get Started
-              </MagneticButton>
+              <div className="mt-2 pt-2 border-t border-white/5">
+                <MagneticButton
+                  className="w-full justify-center text-sm py-3"
+                  onClick={() => scrollToSection('#intake-client')}
+                >
+                  Launch Portal
+                </MagneticButton>
+              </div>
             </div>
           </motion.div>
         )}

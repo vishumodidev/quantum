@@ -1,32 +1,29 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Database, Brain, Filter, Rocket } from 'lucide-react';
+import { Users, Shirt, Truck } from 'lucide-react';
 import { SectionHeading, GlassCard } from './ui';
 
-const steps = [
+const solutions = [
   {
-    icon: Database,
-    title: 'Data Ingestion',
-    desc: 'Connect 500+ data sources. Stream structured and unstructured data in real time.',
+    icon: Users,
+    title: 'Enterprise Onboarding & Gifting',
+    desc: 'Eliminate the administrative friction of sourcing, storing, and shipping corporate assets. Quantum Weave deploys dedicated, turn-key portal configurations for human resource teams to instantly distribute custom employee welcome kits, internal milestone gifts, and executive rewards globally on demand.',
     color: 'from-blue-500 to-cyan-400',
+    tag: 'Corporate & HR'
   },
   {
-    icon: Filter,
-    title: 'AI Processing',
-    desc: 'Clean, enrich, and transform data with autonomous AI pipelines and LLMs.',
-    color: 'from-violet-500 to-blue-400',
+    icon: Shirt,
+    title: 'Scalable Turn-key Storefronts',
+    desc: 'Provide your teams, educational institutions, and organizations with premium custom apparel without inventory risk. Our platform rapidly deploys streamlined, static digital storefronts tailored for seamless group ordering, secure payment processing, and direct-to-destination fulfillment.',
+    color: 'from-violet-500 to-indigo-400',
+    tag: 'Teamwear & Retail'
   },
   {
-    icon: Brain,
-    title: 'Model Inference',
-    desc: 'Run inference across distributed models with sub-50ms global latency.',
+    icon: Truck,
+    title: 'Automated Routing & Production',
+    desc: 'Our foundational system logic connects client demands directly with hyper-optimized manufacturing pipelines. By automating print-routing, layout validation, and tracking logistics, Quantum Weave shifts community commerce from human-managed tracking sheets to predictable digital infrastructure.',
     color: 'from-cyan-500 to-violet-400',
-  },
-  {
-    icon: Rocket,
-    title: 'Action & Delivery',
-    desc: 'Trigger workflows, send alerts, and push insights to any destination.',
-    color: 'from-violet-500 to-pink-400',
+    tag: 'Supply Chain'
   },
 ];
 
@@ -42,17 +39,17 @@ export default function Solutions() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <SectionHeading
-          eyebrow="AI Solutions"
-          title={<>From data to <span className="gradient-text">decisions in seconds</span></>}
-          subtitle="A complete AI workflow that ingests, processes, infers, and acts — fully autonomous, fully observable."
+          eyebrow="Solutions Portfolio"
+          title={<>Deploy Brand Assets <span className="gradient-text">Globally</span></>}
+          subtitle="Automated merchandising, custom distribution networks, and production routing managed within a single workspace."
         />
 
         {/* Workflow visualization */}
         <div className="mt-20">
           {/* Desktop: horizontal flow */}
-          <div className="hidden md:grid grid-cols-4 gap-0 relative">
+          <div className="hidden md:grid grid-cols-3 gap-8 relative">
             {/* Connecting line */}
-            <div className="absolute top-12 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-blue-500/40 via-violet-500/40 to-pink-500/40">
+            <div className="absolute top-12 left-[16.6%] right-[16.6%] h-px bg-gradient-to-r from-blue-500/40 via-violet-500/40 to-cyan-500/40">
               <motion.div
                 className="absolute top-0 h-px bg-gradient-to-r from-cyan-400 to-violet-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]"
                 initial={{ width: '0%' }}
@@ -62,9 +59,9 @@ export default function Solutions() {
               />
             </div>
 
-            {steps.map((step, i) => (
+            {solutions.map((sol, i) => (
               <motion.div
-                key={step.title}
+                key={sol.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -74,11 +71,11 @@ export default function Solutions() {
               >
                 {/* Node */}
                 <div
-                  className={`relative flex h-24 w-24 items-center justify-center rounded-2xl bg-gradient-to-br ${step.color} transition-all duration-500 ${
-                    active === i ? 'scale-110 shadow-[0_0_40px_rgba(139,92,246,0.5)]' : 'opacity-80'
+                  className={`relative flex h-24 w-24 items-center justify-center rounded-2xl bg-gradient-to-br ${sol.color} transition-all duration-500 cursor-pointer ${
+                    active === i ? 'scale-110 shadow-[0_0_40px_rgba(34,211,238,0.5)]' : 'opacity-80'
                   }`}
                 >
-                  <step.icon className="h-10 w-10 text-white" />
+                  <sol.icon className="h-10 w-10 text-white" />
                   {/* Pulse ring */}
                   {active === i && (
                     <motion.div
@@ -88,10 +85,11 @@ export default function Solutions() {
                     />
                   )}
                 </div>
-                <h3 className="mt-5 text-base font-semibold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{step.desc}</p>
+                <span className="mt-4 text-xs font-semibold tracking-widest text-slate-500 uppercase">{sol.tag}</span>
+                <h3 className="mt-2 text-lg font-bold text-white leading-tight">{sol.title}</h3>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed line-clamp-3">{sol.desc}</p>
 
-                {/* Step number */}
+                {/* Step indicator */}
                 <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full glass text-xs text-cyan-300">
                   {i + 1}
                 </span>
@@ -99,11 +97,11 @@ export default function Solutions() {
             ))}
           </div>
 
-          {/* Mobile: vertical timeline */}
+          {/* Mobile: vertical list */}
           <div className="md:hidden space-y-6">
-            {steps.map((step, i) => (
+            {solutions.map((sol, i) => (
               <motion.div
-                key={step.title}
+                key={sol.title}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -111,21 +109,22 @@ export default function Solutions() {
                 className="flex gap-4"
               >
                 <div className="flex flex-col items-center">
-                  <div className={`flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br ${step.color}`}>
-                    <step.icon className="h-7 w-7 text-white" />
+                  <div className={`flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br ${sol.color}`}>
+                    <sol.icon className="h-7 w-7 text-white" />
                   </div>
-                  {i < steps.length - 1 && <div className="mt-2 w-px flex-1 bg-gradient-to-b from-violet-500/40 to-transparent" />}
+                  {i < solutions.length - 1 && <div className="mt-2 w-px flex-1 bg-gradient-to-b from-violet-500/40 to-transparent" />}
                 </div>
                 <div className="pb-4">
-                  <h3 className="text-base font-semibold text-white">{step.title}</h3>
-                  <p className="mt-1 text-sm text-slate-400">{step.desc}</p>
+                  <span className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">{sol.tag}</span>
+                  <h3 className="text-base font-bold text-white mt-0.5">{sol.title}</h3>
+                  <p className="mt-1 text-sm text-slate-400">{sol.desc}</p>
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Interactive timeline detail */}
+        {/* Interactive detail card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -136,19 +135,19 @@ export default function Solutions() {
           <GlassCard hover={false} className="p-8">
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
               <div className="flex items-center gap-4">
-                <div className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${steps[active].color}`}>
+                <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${solutions[active].color}`}>
                   {(() => {
-                    const Icon = steps[active].icon;
+                    const Icon = solutions[active].icon;
                     return <Icon className="h-7 w-7 text-white" />;
                   })()}
                 </div>
                 <div>
-                  <h4 className="text-lg font-semibold text-white">{steps[active].title}</h4>
-                  <p className="text-sm text-slate-400">{steps[active].desc}</p>
+                  <h4 className="text-lg font-bold text-white">{solutions[active].title}</h4>
+                  <p className="text-sm text-slate-400 mt-1 leading-relaxed">{solutions[active].desc}</p>
                 </div>
               </div>
-              <div className="flex gap-2">
-                {steps.map((_, i) => (
+              <div className="flex gap-2 shrink-0">
+                {solutions.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => setActive(i)}

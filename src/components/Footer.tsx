@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, ArrowRight, Sparkles, Twitter, Github, Linkedin, Youtube } from 'lucide-react';
+import { Mail, ArrowRight, Sparkles, Twitter, Github, Linkedin } from 'lucide-react';
 import { AuroraBackground, Particles, MagneticButton, GlassCard } from './ui';
 
 /* ---------- Newsletter ---------- */
@@ -12,7 +12,6 @@ export function Newsletter() {
     <section className="relative py-24 bg-ink-950 overflow-hidden">
       <div className="relative z-10 mx-auto max-w-4xl px-6">
         <GlassCard hover={false} className="relative overflow-hidden p-10 md:p-14 text-center">
-          {/* Floating background shapes */}
           <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-aurora-blue/20 blur-[60px] animate-float-slow" />
           <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-aurora-violet/20 blur-[60px] animate-float-mid" />
           <div className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-aurora-cyan/10 blur-[50px] animate-float-fast" />
@@ -22,10 +21,10 @@ export function Newsletter() {
               <Mail className="h-7 w-7 text-cyan-300" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold gradient-text-soft">
-              Stay ahead of the AI curve
+              Stay updated on physical logistics tech
             </h2>
             <p className="mx-auto mt-4 max-w-md text-slate-400">
-              Get the latest insights, product updates, and AI strategy guides delivered to your inbox weekly.
+              Get the latest insights on automated distribution and merchandise supply chains.
             </p>
 
             {sent ? (
@@ -34,7 +33,7 @@ export function Newsletter() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="mx-auto mt-8 max-w-md rounded-xl glass-strong px-6 py-4 text-cyan-300"
               >
-                Thanks for subscribing! Check your inbox to confirm.
+                Thanks for subscribing!
               </motion.div>
             ) : (
               <form
@@ -55,7 +54,6 @@ export function Newsletter() {
                 </MagneticButton>
               </form>
             )}
-            <p className="mt-4 text-xs text-slate-500">No spam. Unsubscribe anytime.</p>
           </div>
         </GlassCard>
       </div>
@@ -65,6 +63,10 @@ export function Newsletter() {
 
 /* ---------- CTA ---------- */
 export function CTA() {
+  const scrollToClient = () => {
+    document.getElementById('intake-client')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section className="relative py-32 bg-ink-950 overflow-hidden">
       <AuroraBackground />
@@ -80,7 +82,7 @@ export function CTA() {
           className="mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-sm text-slate-300"
         >
           <Sparkles className="h-4 w-4 text-violet-400" />
-          Start your AI transformation today
+          Deploy brand infrastructure
         </motion.div>
 
         <motion.h2
@@ -90,9 +92,9 @@ export function CTA() {
           transition={{ duration: 0.7 }}
           className="text-5xl md:text-7xl font-bold leading-tight tracking-tight"
         >
-          <span className="gradient-text-soft">Ready to build the</span>
+          <span className="gradient-text-soft">Ready to automate your</span>
           <br />
-          <span className="gradient-text text-shadow-glow">future with AI?</span>
+          <span className="gradient-text text-shadow-glow">physical distribution?</span>
         </motion.h2>
 
         <motion.p
@@ -102,8 +104,7 @@ export function CTA() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mx-auto mt-6 max-w-xl text-lg text-slate-400"
         >
-          Join thousands of enterprises transforming their operations with Quantum Weave OS.
-          Your first 14 days are on us.
+          Unify teamwear storefronts and corporate welcome kit logistics from a single, high-margin workspace.
         </motion.p>
 
         <motion.div
@@ -113,12 +114,9 @@ export function CTA() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
-          <MagneticButton className="group text-base">
-            Start building free
+          <MagneticButton className="group text-base" onClick={scrollToClient}>
+            Launch Your Network Portal
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </MagneticButton>
-          <MagneticButton variant="ghost" className="text-base">
-            Talk to sales
           </MagneticButton>
         </motion.div>
       </div>
@@ -128,27 +126,24 @@ export function CTA() {
 
 /* ---------- Footer ---------- */
 const footerLinks = {
-  Product: ['Features', 'Solutions', 'Dashboard', 'Pricing', 'Integrations', 'Changelog'],
-  Company: ['About', 'Blog', 'Careers', 'Press', 'Partners', 'Contact'],
-  Resources: ['Documentation', 'API Reference', 'Tutorials', 'Community', 'Status', 'Security'],
-  Legal: ['Privacy', 'Terms', 'Cookies', 'DPA', 'SLA', 'Compliance'],
+  Product: ['Solutions', 'Roadmap', 'Client Portal', 'Investor Relations'],
+  Company: ['About', 'Careers', 'Contact'],
+  Legal: ['Privacy', 'Terms', 'Compliance'],
 };
 
 const socials = [
   { icon: Twitter, href: '#' },
   { icon: Github, href: '#' },
   { icon: Linkedin, href: '#' },
-  { icon: Youtube, href: '#' },
 ];
 
 export function Footer() {
   return (
     <footer className="relative bg-ink-950 pt-20 overflow-hidden">
-      {/* Gradient divider */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
           {/* Brand */}
           <div className="col-span-2 md:col-span-2">
             <a href="#" className="flex items-center gap-2.5">
@@ -157,8 +152,8 @@ export function Footer() {
               </div>
               <span className="text-lg font-bold text-white">Quantum Weave OS</span>
             </a>
-            <p className="mt-4 max-w-xs text-sm text-slate-400 leading-relaxed">
-              The enterprise intelligence platform for building, deploying, and scaling AI systems.
+            <p className="mt-4 max-w-xs text-sm text-slate-400 leading-relaxed font-light">
+              The automated community commerce and merchandise infrastructure platform.
             </p>
             <div className="mt-6 flex gap-3">
               {socials.map((s, i) => (
@@ -179,13 +174,21 @@ export function Footer() {
             <div key={heading}>
               <h4 className="mb-4 text-sm font-semibold text-white">{heading}</h4>
               <ul className="space-y-2.5">
-                {links.map((l) => (
-                  <li key={l}>
-                    <a href="#" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
-                      {l}
-                    </a>
-                  </li>
-                ))}
+                {links.map((l) => {
+                  let href = '#';
+                  if (l === 'Solutions') href = '#solutions';
+                  else if (l === 'Roadmap') href = '#approach';
+                  else if (l === 'Client Portal') href = '#intake-client';
+                  else if (l === 'Investor Relations') href = '#intake-investor';
+                  
+                  return (
+                    <li key={l}>
+                      <a href={href} className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">
+                        {l}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -201,7 +204,6 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom glow */}
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-40 w-2/3 -translate-x-1/2 rounded-full bg-aurora-violet/10 blur-[80px]" />
     </footer>
   );
